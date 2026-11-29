@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Ensure the live image includes the generic live-config components, its systemd
-# backend, and the user-setup helper. The ISO disables APT recommends.
+# Ensure the live image includes live-config, the XFCE fallback, and the
+# experimental Wayland session dependencies. The ISO disables APT recommends.
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -11,6 +11,8 @@ required_packages=(
   live-config
   live-config-systemd
   user-setup
+  task-xfce-desktop
+  lightdm
 )
 
 for package in "${required_packages[@]}"; do
@@ -20,7 +22,7 @@ for package in "${required_packages[@]}"; do
   fi
 done
 
-# LUMEN runs as an application inside XFCE; it does not replace the login shell.
+# LUMEN remains available as an app inside XFCE for the known-good fallback.
 if [[ ! -s "$AUTOSTART_FILE" ]]; then
   echo "LUMEN XFCE autostart entry is missing: $AUTOSTART_FILE" >&2
   exit 1
@@ -36,4 +38,5 @@ for entry in \
   fi
 done
 
-echo "Live boot packages and XFCE-scoped LUMEN autostart entry are explicitly staged."
+bash "$ROOT/scripts/tests/test-nexus-lumen-wayland-session.sh"
+echo "Live boot packages, XFCE fallback, and experimental LUMEN Wayland session checks passed."
