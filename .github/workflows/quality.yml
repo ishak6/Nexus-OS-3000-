@@ -42,6 +42,11 @@ jobs:
           test -s lumen/PulseMonitor.h
           test -s config/includes.chroot/usr/share/applications/nexus-lumen.desktop
           test -s config/includes.chroot/etc/xdg/autostart/nexus-lumen.desktop
+          test -s config/includes.chroot/usr/share/wayland-sessions/nexus-lumen.desktop
+          test -s config/includes.chroot/usr/libexec/nexus-lumen-session
+          test -s config/includes.chroot/etc/xdg/waybar/config
+          test -s config/includes.chroot/etc/xdg/waybar/style.css
+          test -s scripts/tests/test-nexus-lumen-wayland-session.sh
           grep -q "OnlyShowIn=XFCE;" config/includes.chroot/etc/xdg/autostart/nexus-lumen.desktop
           grep -q "Exec=/usr/bin/env QT_QUICK_BACKEND=software /usr/bin/nexus-lumen" config/includes.chroot/etc/xdg/autostart/nexus-lumen.desktop
           grep -q "Nexus LUMEN UI content marker" scripts/vm-smoke-test.sh
@@ -127,6 +132,7 @@ jobs:
           bash scripts/tests/test-grub-boot-config.sh
           bash scripts/tests/test-live-kernel-staging.sh
           bash scripts/tests/test-live-config-packages.sh
+          bash scripts/tests/test-nexus-lumen-wayland-session.sh
           bash scripts/tests/test-vm-smoke-test.sh
       - name: Install Qt 6 build and QML runtime dependencies
         run: |
