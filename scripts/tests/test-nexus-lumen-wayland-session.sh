@@ -22,7 +22,7 @@ for package in "${required_packages[@]}"; do
   fi
 done
 
-grep -Fxq 'Exec=/usr/bin/labwc -S /usr/libexec/nexus-lumen-session' "$SESSION"
+grep -Fxq 'Exec=/usr/bin/labwc -S "/bin/sh /usr/libexec/nexus-lumen-session"' "$SESSION"
 grep -Fxq 'TryExec=/usr/bin/labwc' "$SESSION"
 grep -Fq 'QT_QPA_PLATFORM=wayland' "$LAUNCHER"
 grep -Fq '/usr/bin/nexus-lumen' "$LAUNCHER"
