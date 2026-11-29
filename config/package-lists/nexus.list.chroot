@@ -9,6 +9,7 @@ linux-image-amd64
 systemd
 systemd-sysv
 dbus
+dbus-user-session
 sudo
 polkitd
 ca-certificates
@@ -30,12 +31,21 @@ qml6-module-qtquick-layouts
 qml6-module-qtquick-window
 qml6-module-qtqml-workerscript
 qml6-module-qtquick-templates
-# Desktop foundation
+qt6-wayland
+# Desktop foundation and supported XFCE fallback
 task-xfce-desktop
 lightdm
 xserver-xorg
 xserver-xorg-video-all
 xserver-xorg-input-all
+# Experimental LUMEN Wayland session: labwc compositor and user-space shell utilities
+labwc
+waybar
+wofi
+mako-notifier
+swaybg
+swayidle
+xwayland
 # Initial security foundation (not a complete antivirus)
 apparmor
 apparmor-utils
