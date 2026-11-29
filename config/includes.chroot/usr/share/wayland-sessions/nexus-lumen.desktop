@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Nexus LUMEN (Experimental)
+Comment=Experimental Wayland session; XFCE remains the supported fallback
+Exec=/usr/bin/labwc -s /usr/libexec/nexus-lumen-session
+TryExec=/usr/bin/labwc
+Type=Application
+DesktopNames=Nexus;labwc
