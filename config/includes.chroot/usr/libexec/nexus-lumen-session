@@ -1,0 +1,42 @@
+#!/bin/sh
+# Experimental LUMEN Wayland session launcher.
+# labwc owns the Wayland display/window-management lifecycle; LUMEN is still
+# an ordinary application window, not a compositor or full desktop shell.
+set -eu
+
+runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+mkdir -p "$runtime_dir"
+log_file="$runtime_dir/nexus-lumen-session.log"
+
+waybar_pid=""
+lumen_pid=""
+
+cleanup() {
+    if [ -n "$lumen_pid" ] && kill -0 "$lumen_pid" 2>/dev/null; then
+        kill "$lumen_pid" 2>/dev/null || true
+    fi
+    if [ -n "$waybar_pid" ] && kill -0 "$waybar_pid" 2>/dev/null; then
+        kill "$waybar_pid" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT HUP INT TERM
+
+if command -v waybar >/dev/null 2>&1; then
+    waybar >>"$log_file" 2>&1 &
+    waybar_pid=$!
+fi
+
+# Require the native Qt Wayland platform plugin: an XWayland fallback must not
+# be mistaken for proof that the native Wayland client path works.
+export QT_QPA_PLATFORM=wayland
+export QT_QUICK_BACKEND=software
+/usr/bin/nexus-lumen >>"$log_file" 2>&1 &
+lumen_pid=$!
+
+set +e
+wait "$lumen_pid"
+status=$?
+set -e
+lumen_pid=""
+
+exit "$status"
