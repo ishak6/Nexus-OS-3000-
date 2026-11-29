@@ -4,13 +4,17 @@
 
 Deliver a selectable, independently bootable LUMEN desktop session without removing the known-good XFCE fallback. Do not promote LUMEN to the default session until every acceptance gate below passes on a fresh ISO and a disposable VM.
 
-## Evidence-based baseline (2026-11-29)
+## Evidence-based baseline (2026-11-29, latest verified run)
 
-- `main` HEAD inspected: `7dac02cc786258440f703cccce3249728c5a9c86`.
+- `main` HEAD inspected: `061d394b2301385d16f662ede03f2ed4787b35e0`.
 - Qt 6 / Qt Quick application exists at `lumen/`; it is currently a normal `ApplicationWindow`, not a compositor, window manager, or desktop shell process.
 - The live image installs XFCE and LightDM. The LUMEN autostart entry is explicitly scoped to XFCE (`OnlyShowIn=XFCE;`).
-- The latest verified QEMU evidence (Build #50) proves BIOS live boot and visible LUMEN UI inside XFCE only. It does not prove a standalone LUMEN session.
-- Quality Checks #141 and ISO Build #50 passed on their recorded commits. No newer run was present in the inspected Actions list.
+- The experimental labwc session entry, launcher, and Waybar configuration are staged. Quality Checks #156 passed the static Wayland-session contract test and retained the XFCE fallback; this does **not** prove LightDM session discovery or a successful Wayland login.
+- [Quality Checks #156](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927270) passed on `061d394` (2026-11-29).
+- [ISO Build #58](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282) passed on `061d394`: LUMEN compiled and staged, live-config package/session checks passed, ISO and GRUB configuration validation passed, and the isolated QEMU job completed.
+- Build #58 VM evidence proves BIOS live boot to **XFCE with the LUMEN application visible**. It does not prove the standalone LUMEN Wayland session, compositor/window management, or UEFI boot. QEMU used TCG, a read-only ISO, no host disk, and no network.
+- Build #58 artifacts: ISO ZIP artifact [15311809276](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15311809276), GRUB evidence [15312363206](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15312363206), and VM screenshot/log evidence [15312996085](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15312996085). The ISO artifact ZIP digest is `sha256:689be314c9303c34dc89a1d5325cefd3802094af90d3d7cae2911c5943ab7d38`; this is the ZIP digest, not a separately verified raw ISO digest.
+- The prior ISO Build #57 failure was a stale static-test expectation: it expected an unquoted labwc command, while the session entry correctly quoted the `/bin/sh` launcher command. Commit [e188298](https://github.com/ishak6/Nexus-OS-3000-/commit/e1882984c9c24cb365da14c0d06af806e3f16bf8) corrected the assertion; Build #58 then passed.
 
 ## Architecture work required
 
