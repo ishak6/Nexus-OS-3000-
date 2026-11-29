@@ -1,0 +1,31 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 12,
+  "modules-left": ["custom/nexus", "cpu", "memory"],
+  "modules-center": ["clock"],
+  "modules-right": ["network"],
+  "custom/nexus": {
+    "format": "NEXUS  /  LUMEN",
+    "tooltip": false
+  },
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 3
+  },
+  "memory": {
+    "format": "RAM {}%",
+    "interval": 5
+  },
+  "clock": {
+    "format": "{:%a %d %b  ·  %H:%M}",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "WIFI {essid}",
+    "format-ethernet": "LAN {ifname}",
+    "format-disconnected": "OFFLINE",
+    "interval": 5
+  }
+}
