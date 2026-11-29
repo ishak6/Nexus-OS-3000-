@@ -129,9 +129,20 @@ jobs:
           cmake -S lumen -B build/lumen -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/lumen --parallel 2
           DESTDIR="$PWD/config/includes.chroot" cmake --install build/lumen --prefix /usr
-          test -x config/includes.chroot/usr/bin/nexus-lumen
-          test -s config/includes.chroot/usr/lib/nexus/pulse/telemetry.py
-          test -s config/includes.chroot/usr/share/applications/nexus-lumen.desktop
+          for required_file in \
+            config/includes.chroot/usr/bin/nexus-lumen \
+            config/includes.chroot/usr/lib/nexus/pulse/telemetry.py \
+            config/includes.chroot/usr/share/applications/nexus-lumen.desktop; do
+            if [[ ! -s "$required_file" ]]; then
+              echo "Required staged LUMEN runtime file is missing or empty: $required_file" >&2
+              exit 1
+            fi
+          done
+          if [[ ! -x config/includes.chroot/usr/bin/nexus-lumen ]]; then
+            echo "Staged LUMEN binary is not executable" >&2
+            stat -c 'mode=%a owner=%U:%G file=%n' config/includes.chroot/usr/bin/nexus-lumen >&2 || true
+            exit 1
+          fi
 
       - name: Verify live-config runtime packages
         run: bash scripts/tests/test-live-config-packages.sh
