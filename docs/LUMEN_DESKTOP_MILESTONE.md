@@ -4,17 +4,19 @@
 
 Deliver a selectable, independently bootable LUMEN desktop session without removing the known-good XFCE fallback. Do not promote LUMEN to the default session until every acceptance gate below passes on a fresh ISO and a disposable VM.
 
-## Evidence-based baseline (2026-11-29, latest verified run)
+## Evidence-based baseline (2026-12-02 inspection)
 
-- `main` HEAD inspected: `061d394b2301385d16f662ede03f2ed4787b35e0`.
+- `main` HEAD at inspection: `026e18a86e7a02afd6f522cb16ced6af55880a14`; this is a documentation-only successor to the last functional ISO-build commit `061d394b2301385d16f662ede03f2ed4787b35e0`.
 - Qt 6 / Qt Quick application exists at `lumen/`; it is currently a normal `ApplicationWindow`, not a compositor, window manager, or desktop shell process.
 - The live image installs XFCE and LightDM. The LUMEN autostart entry is explicitly scoped to XFCE (`OnlyShowIn=XFCE;`).
-- The experimental labwc session entry, launcher, and Waybar configuration are staged. Quality Checks #156 passed the static Wayland-session contract test and retained the XFCE fallback; this does **not** prove LightDM session discovery or a successful Wayland login.
+- The experimental labwc session entry, launcher, and Waybar configuration are staged. Quality Checks #157 passed the static Wayland-session contract test and retained the XFCE fallback; this does **not** prove LightDM session discovery or a successful Wayland login.
+- [Quality Checks #157](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46289795763) passed on `026e18a` (2026-11-29); all repository, Harness/Pulse, shell/regression, Qt build, and offscreen-startup steps passed.
 - [Quality Checks #156](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927270) passed on `061d394` (2026-11-29).
+- No newer ISO build exists for the documentation-only `026e18a` commit because `.github/workflows/build-os.yml` does not trigger on `docs/**`; ISO Build #58 remains the latest image/VM evidence.
 - [ISO Build #58](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282) passed on `061d394`: LUMEN compiled and staged, live-config package/session checks passed, ISO and GRUB configuration validation passed, and the isolated QEMU job completed.
 - Build #58 VM evidence proves BIOS live boot to **XFCE with the LUMEN application visible**. It does not prove the standalone LUMEN Wayland session, compositor/window management, or UEFI boot. QEMU used TCG, a read-only ISO, no host disk, and no network.
 - Build #58 artifacts: ISO ZIP artifact [15311809276](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15311809276), GRUB evidence [15312363206](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15312363206), and VM screenshot/log evidence [15312996085](https://github.com/ishak6/Nexus-OS-3000-/actions/runs/46266927282/artifacts/15312996085). The ISO artifact ZIP digest is `sha256:689be314c9303c34dc89a1d5325cefd3802094af90d3d7cae2911c5943ab7d38`; this is the ZIP digest, not a separately verified raw ISO digest.
-- The prior ISO Build #57 failure was a stale static-test expectation: it expected an unquoted labwc command, while the session entry correctly quoted the `/bin/sh` launcher command. Commit [e188298](https://github.com/ishak6/Nexus-OS-3000-/commit/e1882984c9c24cb365da14c0d06af806e3f16bf8) corrected the assertion; Build #58 then passed.
+- The initial Wayland-session checks failed in Quality Checks #150–154 and ISO Build #57 because the static test asserted the wrong desktop-entry command. The earlier test expected `Exec=/usr/bin/labwc -s /usr/libexec/nexus-lumen-session`; after the option was changed, it still expected `Exec=/usr/bin/labwc -S /usr/libexec/nexus-lumen-session`. The actual entry is `Exec=/usr/bin/labwc -S "/bin/sh /usr/libexec/nexus-lumen-session"`. Silent `grep -Fxq` assertions hid the exact mismatch. Commit [e188298](https://github.com/ishak6/Nexus-OS-3000-/commit/e1882984c9c24cb365da14c0d06af806e3f16bf8) corrected the assertion; Build #58 then passed. The `qmldir file not found` messages in Build #57 were non-fatal qmlimportscanner warnings: compilation and installation completed before the static test failed.
 
 ## Architecture work required
 
