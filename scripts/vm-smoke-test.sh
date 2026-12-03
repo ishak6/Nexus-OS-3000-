@@ -18,6 +18,21 @@ if [[ ! -s "$ISO_PATH" ]]; then
   exit 2
 fi
 
+BOOT_MODE="${NEXUS_BOOT_MODE:-BIOS}"
+FIRMWARE_ARGS=()
+if [[ "$BOOT_MODE" == "UEFI" ]]; then
+  if [[ -z "${NEXUS_QEMU_FIRMWARE:-}" || ! -r "$NEXUS_QEMU_FIRMWARE" ]]; then
+    echo "UEFI mode requires NEXUS_QEMU_FIRMWARE to point to a readable OVMF code image." >&2
+    exit 2
+  fi
+  FIRMWARE_ARGS=(-bios "$NEXUS_QEMU_FIRMWARE")
+elif [[ "$BOOT_MODE" != "BIOS" ]]; then
+  echo "Unsupported NEXUS_BOOT_MODE: $BOOT_MODE (expected BIOS or UEFI)." >&2
+  exit 2
+fi
+
+echo "Starting $BOOT_MODE live-ISO boot in QEMU TCG (3 GiB RAM, 2 vCPUs, no NIC, no host disk)."
+
 for command_name in qemu-system-x86_64 tesseract python3; do
   if ! command -v "$command_name" >/dev/null 2>&1; then
     echo "Required command is missing: $command_name" >&2
@@ -54,20 +69,7 @@ rm -f "$MONITOR_SOCKET" "$SCREENSHOT" "$OCR_TEXT" "$LUMEN_OCR_TEXT" \
   "$GRUB_SCREENSHOT" "$GRUB_OCR_TEXT"
 : > "$QEMU_LOG"
 
-BOOT_MODE="${NEXUS_BOOT_MODE:-BIOS}"
-FIRMWARE_ARGS=()
-if [[ "$BOOT_MODE" == "UEFI" ]]; then
-  if [[ -z "${NEXUS_QEMU_FIRMWARE:-}" || ! -r "$NEXUS_QEMU_FIRMWARE" ]]; then
-    echo "UEFI mode requires NEXUS_QEMU_FIRMWARE to point to a readable OVMF code image." >&2
-    exit 2
-  fi
-  FIRMWARE_ARGS=(-bios "$NEXUS_QEMU_FIRMWARE")
-elif [[ "$BOOT_MODE" != "BIOS" ]]; then
-  echo "Unsupported NEXUS_BOOT_MODE: $BOOT_MODE (expected BIOS or UEFI)." >&2
-  exit 2
-fi
 
-echo "Starting $BOOT_MODE live-ISO boot in QEMU TCG (3 GiB RAM, 2 vCPUs, no NIC, no host disk)."
 qemu-system-x86_64 \
   "${FIRMWARE_ARGS[@]}" \
   -machine pc,accel=tcg \
