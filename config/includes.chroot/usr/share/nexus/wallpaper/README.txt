@@ -1,0 +1,1 @@
+Nexus LUMEN default wallpaper assets belong in this directory. The current experimental session uses a generated solid-color background via swaybg and does not require an external image.
