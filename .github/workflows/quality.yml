@@ -49,6 +49,11 @@ jobs:
           test -s config/includes.chroot/usr/libexec/nexus-lumen-session
           test -s config/includes.chroot/etc/xdg/waybar/config
           test -s config/includes.chroot/etc/xdg/waybar/style.css
+          test -s config/includes.chroot/etc/xdg/labwc/rc.xml
+          test -s config/includes.chroot/etc/xdg/labwc/menu.xml
+          test -s config/includes.chroot/etc/xdg/wofi/config
+          test -s config/includes.chroot/etc/xdg/wofi/style.css
+          test -s scripts/tests/test-lumen-shell-config.py
           test -s scripts/tests/test-nexus-lumen-wayland-session.sh
           grep -q "OnlyShowIn=XFCE;" config/includes.chroot/etc/xdg/autostart/nexus-lumen.desktop
           grep -q "Exec=/usr/bin/env QT_QUICK_BACKEND=software /usr/bin/nexus-lumen" config/includes.chroot/etc/xdg/autostart/nexus-lumen.desktop
@@ -136,6 +141,7 @@ jobs:
           bash scripts/tests/test-live-kernel-staging.sh
           bash scripts/tests/test-live-config-packages.sh
           bash scripts/tests/test-nexus-lumen-wayland-session.sh
+          python3 scripts/tests/test-lumen-shell-config.py
           bash scripts/tests/test-vm-smoke-test.sh
       - name: Install Qt 6 build and QML runtime dependencies
         run: |
