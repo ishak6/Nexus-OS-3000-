@@ -3,12 +3,22 @@
   "position": "top",
   "height": 34,
   "spacing": 12,
-  "modules-left": ["custom/nexus", "cpu", "memory"],
-  "modules-center": ["clock"],
-  "modules-right": ["network"],
+  "modules-left": [
+    "custom/nexus",
+    "cpu",
+    "memory"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network"
+  ],
   "custom/nexus": {
     "format": "NEXUS  /  LUMEN",
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "wofi --show drun",
+    "on-click-right": "wofi --show run"
   },
   "cpu": {
     "format": "CPU {usage}%",
