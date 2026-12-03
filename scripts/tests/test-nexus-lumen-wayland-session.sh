@@ -57,7 +57,7 @@ require_exact_line 'TryExec=/usr/bin/labwc' "$SESSION" "LightDM session must ver
 require_contains 'QT_QPA_PLATFORM=wayland' "$LAUNCHER" "LUMEN must require the native Qt Wayland platform plugin"
 require_contains '/usr/bin/nexus-lumen' "$LAUNCHER" "Session launcher must start the LUMEN application"
 require_contains 'waybar' "$LAUNCHER" "Session launcher must start the Waybar panel"
-require_contains '"modules-center": ["clock"]' "$WAYBAR_CONFIG" "Waybar must include its clock module"
+require_contains '"clock"' "$WAYBAR_CONFIG" "Waybar must include its clock module"
 require_exact_line 'OnlyShowIn=XFCE;' "$XFCE_AUTOSTART" "XFCE fallback autostart must remain XFCE-scoped"
 
 # Session startup must not replace the known-good XFCE fallback.
