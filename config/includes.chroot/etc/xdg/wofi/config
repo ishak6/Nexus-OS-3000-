@@ -1,0 +1,7 @@
+show=drun
+prompt=Search applications
+width=560
+height=420
+always_parse_args=true
+allow_images=true
+insensitive=true
