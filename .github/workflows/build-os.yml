@@ -265,7 +265,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends qemu-system-x86 tesseract-ocr
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends qemu-system-x86 tesseract-ocr ovmf
 
       - name: Boot ISO and capture desktop evidence
         run: |
@@ -275,7 +275,18 @@ jobs:
             echo "Downloaded artifact does not contain an ISO." >&2
             exit 1
           fi
-          bash scripts/vm-smoke-test.sh "$image" vm-smoke-evidence
+          bash scripts/vm-smoke-test.sh "$image" vm-smoke-evidence/bios
+          firmware="$(find /usr/share/OVMF -maxdepth 1 -type f -name 'OVMF_CODE_4M.fd' -print -quit)"
+          if [[ -z "$firmware" ]]; then
+            firmware="$(find /usr/share/OVMF -maxdepth 1 -type f -name 'OVMF_CODE.fd' -print -quit)"
+          fi
+          if [[ -z "$firmware" ]]; then
+            echo "OVMF code firmware was not found after installing ovmf." >&2
+            find /usr/share/OVMF -maxdepth 1 -type f -print >&2 || true
+            exit 1
+          fi
+          NEXUS_BOOT_MODE=UEFI NEXUS_QEMU_FIRMWARE="$firmware" \
+            bash scripts/vm-smoke-test.sh "$image" vm-smoke-evidence/uefi
 
       - name: Upload VM boot evidence
         if: always()
