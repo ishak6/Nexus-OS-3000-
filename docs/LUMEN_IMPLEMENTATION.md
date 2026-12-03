@@ -31,6 +31,20 @@ The CI quality workflow compiles the app and starts it with Qt's offscreen platf
 5. Expand real system telemetry and permission-status adapters.
 6. Only after stability and recovery tests, create a selectable LUMEN login session. Do not remove XFCE as the fallback until that session is verified.
 
+## Experimental Wayland desktop shell integration
+
+The selectable experimental labwc session now ships a concrete desktop configuration:
+- Super+D opens the Wofi application launcher; Super+Return opens the terminal; Super+E opens Thunar.
+- Alt+Tab switches windows, Super+Q closes the focused window, and Super+F toggles maximize.
+- Right-clicking the desktop opens a root menu; window title-bar right-click opens window actions.
+- Waybar displays CPU, memory, clock and network status. Clicking its Nexus brand opens the app launcher; right-click opens command search.
+- The session starts a solid-color wallpaper service, Mako notifications, Waybar and the native Qt Wayland LUMEN application. Child processes are cleaned up when the session exits.
+- Wofi has a dedicated dark theme and application-search configuration.
+
+These are actual labwc/Waybar/Wofi integrations, not simulated controls. They remain an experimental user session and do not yet provide a custom compositor, complete settings daemon, power manager, lock screen, or a production-ready desktop experience. XFCE remains installed as the supported fallback.
+
+A Python regression suite parses the labwc XML and Waybar JSON, and checks keybindings, menus, app launch targets and required packages. This is configuration validation; only the QEMU ISO smoke test can establish that the session boots and behaves correctly end-to-end.
+
 ## Current limitations
 
 LUMEN remains an application prototype, not a complete desktop shell or window manager. It does not yet replace XFCE, manage windows, control system services, or enforce security policies. The Pulse adapter is read-only telemetry and is not a privileged system-control interface.
