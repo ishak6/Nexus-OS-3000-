@@ -1,0 +1,20 @@
+window {
+  background-color: #171d2a;
+  color: #edf2ff;
+  border: 1px solid #53658f;
+  border-radius: 16px;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+#input {
+  margin: 12px;
+  padding: 12px;
+  color: #edf2ff;
+  background-color: #252f43;
+  border: 1px solid #6579b0;
+  border-radius: 10px;
+}
+#inner-box { margin: 8px; }
+#entry { padding: 10px; border-radius: 8px; }
+#entry:selected { background-color: #35466b; }
+#text { color: #edf2ff; }
