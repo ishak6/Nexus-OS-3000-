@@ -42,6 +42,8 @@ xserver-xorg-input-all
 labwc
 waybar
 wofi
+xfce4-terminal
+thunar
 mako-notifier
 swaybg
 swayidle
