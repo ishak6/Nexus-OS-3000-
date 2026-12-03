@@ -31,6 +31,8 @@ class LumenShellConfigTests(unittest.TestCase):
         self.assertEqual(bindings["W-e"], ["Execute"])
         self.assertEqual(bindings["W-q"], ["Close"])
         self.assertEqual(bindings["A-Tab"], ["NextWindow"])
+        for number in ("1", "2", "3", "4"):
+            self.assertEqual(bindings[f"W-{number}"], ["GoToDesktop"])
         commands = " ".join(
             action.attrib.get("command", "")
             for action in self.rc.findall(".//action")
