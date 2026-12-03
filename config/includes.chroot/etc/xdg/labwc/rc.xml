@@ -6,6 +6,10 @@
     <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
     <keybind key="W-q"><action name="Close"/></keybind>
     <keybind key="W-f"><action name="ToggleMaximize"/></keybind>
+    <keybind key="W-1"><action name="GoToDesktop" to="1"/></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2"/></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3"/></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4"/></keybind>
     <keybind key="A-Tab"><action name="NextWindow"/></keybind>
     <keybind key="A-F4"><action name="Close"/></keybind>
     <keybind key="W-Escape"><action name="Exit"/></keybind>
