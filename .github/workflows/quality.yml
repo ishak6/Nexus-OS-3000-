@@ -26,6 +26,9 @@ jobs:
           test -s harness/inspection/inspect_archive.py
           test -s scripts/security-audit.sh
           test -s scripts/vm-smoke-test.sh
+          grep -q "NEXUS_BOOT_MODE" scripts/vm-smoke-test.sh
+          grep -q "NEXUS_QEMU_FIRMWARE" scripts/vm-smoke-test.sh
+          grep -q "ovmf" .github/workflows/build-os.yml
           test -s scripts/crop-ppm-top-panel.py
           test -s scripts/tests/test-crop-ppm-top-panel.py
           test -s scripts/configure-live-bootloader.sh
