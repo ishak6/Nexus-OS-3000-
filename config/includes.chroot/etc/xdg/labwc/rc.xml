@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <keyboard>
+    <keybind key="W-d"><action name="Execute" command="wofi --show drun"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="xfce4-terminal"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="W-f"><action name="ToggleMaximize"/></keybind>
+    <keybind key="A-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="W-Escape"><action name="Exit"/></keybind>
+  </keyboard>
+  <mouse>
+    <context name="Root">
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="root-menu"/>
+      </mousebind>
+    </context>
+    <context name="Title">
+      <mousebind button="Left" action="Drag"><action name="Move"/></mousebind>
+      <mousebind button="Right" action="Press"><action name="ShowMenu" menu="window-menu"/></mousebind>
+    </context>
+    <context name="Frame">
+      <mousebind button="Left" action="Drag"><action name="Resize"/></mousebind>
+    </context>
+  </mouse>
+  <desktops number="4">
+    <popupTime>1000</popupTime>
+  </desktops>
+  <theme>
+    <name>Adwaita-dark</name>
+    <titlebar layout="icon:minimize,maximize,close"/>
+  </theme>
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>yes</raiseOnFocus>
+  </focus>
+</labwc_config>
