@@ -15,7 +15,8 @@ set -e
 grep -Fq 'Usage:' <<<"$usage_output"
 
 # An empty ISO must be rejected before checking host QEMU dependencies.
-printf "x" > "$TMP/empty.iso"
+ : > "$TMP/empty.iso"
+printf "x" > "$TMP/nonempty.iso"
 set +e
 empty_output="$(bash "$SMOKE_TEST" "$TMP/empty.iso" "$TMP/evidence" 2>&1)"
 empty_status=$?
@@ -26,7 +27,7 @@ grep -Fq 'ISO is missing or empty:' <<<"$empty_output"
 
 # Reject UEFI mode without firmware before attempting to boot.
 set +e
-uefi_missing_output="$(NEXUS_BOOT_MODE=UEFI bash "$SMOKE_TEST" "$TMP/empty.iso" "$TMP/uefi" 2>&1)"
+uefi_missing_output="$(NEXUS_BOOT_MODE=UEFI bash "$SMOKE_TEST" "$TMP/nonempty.iso" "$TMP/uefi" 2>&1)"
 uefi_missing_status=$?
 set -e
 [[ "$uefi_missing_status" -eq 2 ]]
