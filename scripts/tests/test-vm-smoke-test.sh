@@ -15,7 +15,7 @@ set -e
 grep -Fq 'Usage:' <<<"$usage_output"
 
 # An empty ISO must be rejected before checking host QEMU dependencies.
-: > "$TMP/empty.iso"
+printf "x" > "$TMP/empty.iso"
 set +e
 empty_output="$(bash "$SMOKE_TEST" "$TMP/empty.iso" "$TMP/evidence" 2>&1)"
 empty_status=$?
