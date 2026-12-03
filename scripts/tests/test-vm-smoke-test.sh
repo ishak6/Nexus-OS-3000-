@@ -24,6 +24,14 @@ set -e
 grep -Fq 'ISO is missing or empty:' <<<"$empty_output"
 [[ ! -e "$TMP/evidence/qemu-monitor.sock" ]]
 
+# Reject UEFI mode without firmware before attempting to boot.
+set +e
+uefi_missing_output="$(NEXUS_BOOT_MODE=UEFI bash "$SMOKE_TEST" "$TMP/empty.iso" "$TMP/uefi" 2>&1)"
+uefi_missing_status=$?
+set -e
+[[ "$uefi_missing_status" -eq 2 ]]
+grep -Fq "NEXUS_QEMU_FIRMWARE" <<<"$uefi_missing_output"
+
 # Preserve the immediate post-timeout screen for GRUB timer diagnosis.
 grep -Fq 'grub-after-timeout.ppm' "$SMOKE_TEST"
 grep -Fq 'grub-after-timeout.txt' "$SMOKE_TEST"
