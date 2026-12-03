@@ -54,8 +54,22 @@ rm -f "$MONITOR_SOCKET" "$SCREENSHOT" "$OCR_TEXT" "$LUMEN_OCR_TEXT" \
   "$GRUB_SCREENSHOT" "$GRUB_OCR_TEXT"
 : > "$QEMU_LOG"
 
-echo "Starting BIOS live-ISO boot in QEMU TCG (3 GiB RAM, 2 vCPUs, no NIC, no host disk)."
+BOOT_MODE="${NEXUS_BOOT_MODE:-BIOS}"
+FIRMWARE_ARGS=()
+if [[ "$BOOT_MODE" == "UEFI" ]]; then
+  if [[ -z "${NEXUS_QEMU_FIRMWARE:-}" || ! -r "$NEXUS_QEMU_FIRMWARE" ]]; then
+    echo "UEFI mode requires NEXUS_QEMU_FIRMWARE to point to a readable OVMF code image." >&2
+    exit 2
+  fi
+  FIRMWARE_ARGS=(-bios "$NEXUS_QEMU_FIRMWARE")
+elif [[ "$BOOT_MODE" != "BIOS" ]]; then
+  echo "Unsupported NEXUS_BOOT_MODE: $BOOT_MODE (expected BIOS or UEFI)." >&2
+  exit 2
+fi
+
+echo "Starting $BOOT_MODE live-ISO boot in QEMU TCG (3 GiB RAM, 2 vCPUs, no NIC, no host disk)."
 qemu-system-x86_64 \
+  "${FIRMWARE_ARGS[@]}" \
   -machine pc,accel=tcg \
   -cpu max \
   -m 3072 \
@@ -190,7 +204,7 @@ PY
     if [[ -s "$OCR_TEXT" && -s "$TOP_PANEL_OCR_TEXT" && -s "$LUMEN_OCR_TEXT" ]] &&
       python3 scripts/verify-vm-desktop-markers.py "$OCR_TEXT" "$TOP_PANEL_OCR_TEXT" "$LUMEN_OCR_TEXT"; then
       {
-        echo "PASS: QEMU BIOS boot reached XFCE with visible Nexus LUMEN UI content marker."
+        echo "PASS: QEMU $BOOT_MODE boot reached XFCE with visible Nexus LUMEN UI content marker."
         echo "ISO: $ISO_PATH"
         echo "Attempt: $attempt"
         echo "Evidence: desktop.ppm, desktop.txt, lumen-window.txt, desktop-top-panel.ppm, and desktop-top-panel.txt"
