@@ -10,16 +10,34 @@ log_file="$runtime_dir/nexus-lumen-session.log"
 
 waybar_pid=""
 lumen_pid=""
+mako_pid=""
+background_pid=""
 
 cleanup() {
     if [ -n "$lumen_pid" ] && kill -0 "$lumen_pid" 2>/dev/null; then
         kill "$lumen_pid" 2>/dev/null || true
+    fi
+    if [ -n "$mako_pid" ] && kill -0 "$mako_pid" 2>/dev/null; then
+        kill "$mako_pid" 2>/dev/null || true
+    fi
+    if [ -n "$background_pid" ] && kill -0 "$background_pid" 2>/dev/null; then
+        kill "$background_pid" 2>/dev/null || true
     fi
     if [ -n "$waybar_pid" ] && kill -0 "$waybar_pid" 2>/dev/null; then
         kill "$waybar_pid" 2>/dev/null || true
     fi
 }
 trap cleanup EXIT HUP INT TERM
+
+# Start a consistent wallpaper and notification daemon for the Wayland session.
+if command -v swaybg >/dev/null 2>&1; then
+    swaybg -c '#111827' >>"$log_file" 2>&1 &
+    background_pid=$!
+fi
+if command -v mako >/dev/null 2>&1; then
+    mako >>"$log_file" 2>&1 &
+    mako_pid=$!
+fi
 
 if command -v waybar >/dev/null 2>&1; then
     waybar >>"$log_file" 2>&1 &
