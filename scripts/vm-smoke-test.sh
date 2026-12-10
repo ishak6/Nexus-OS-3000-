@@ -25,7 +25,18 @@ if [[ "$BOOT_MODE" == "UEFI" ]]; then
     echo "UEFI mode requires NEXUS_QEMU_FIRMWARE to point to a readable OVMF code image." >&2
     exit 2
   fi
-  FIRMWARE_ARGS=(-bios "$NEXUS_QEMU_FIRMWARE")
+  if [[ -z "${NEXUS_QEMU_VARS:-}" || ! -r "$NEXUS_QEMU_VARS" ]]; then
+    echo "UEFI mode requires NEXUS_QEMU_VARS to point to a readable matching OVMF variables image." >&2
+    exit 2
+  fi
+  # OVMF variable storage is writable guest state. Copy it into the evidence
+  # directory so each boot starts from a clean, isolated firmware store.
+  OVMF_VARS_COPY="$OUT_DIR/OVMF_VARS.fd"
+  cp -- "$NEXUS_QEMU_VARS" "$OVMF_VARS_COPY"
+  FIRMWARE_ARGS=(
+    -drive "if=pflash,format=raw,unit=0,readonly=on,file=$NEXUS_QEMU_FIRMWARE"
+    -drive "if=pflash,format=raw,unit=1,file=$OVMF_VARS_COPY"
+  )
 elif [[ "$BOOT_MODE" != "BIOS" ]]; then
   echo "Unsupported NEXUS_BOOT_MODE: $BOOT_MODE (expected BIOS or UEFI)." >&2
   exit 2
