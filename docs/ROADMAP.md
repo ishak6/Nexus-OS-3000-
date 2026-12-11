@@ -8,7 +8,7 @@ This roadmap separates working software from concepts and future research.
 - [x] Add GitHub Actions ISO and quality workflows.
 - [x] Run the first successful ISO build (GitHub Actions Build Nexus OS ISO #24).
 - [x] Add an isolated QEMU BIOS boot smoke-test job with screenshot/OCR evidence upload.
-- [ ] Pass the QEMU VM desktop boot test and record the evidence.
+- [x] Pass the QEMU VM desktop boot test and record BIOS + UEFI evidence (Build #72; XFCE with visible LUMEN preview).
 
 ## Phase 1 — Minimal bootable system
 - Confirm boot on supported amd64 virtual machines.
